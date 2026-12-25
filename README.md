@@ -10,7 +10,7 @@ repository shows the product and how it is built; the source code is private.
 |:---:|:---:|:---:|:---:|
 | custom Odoo modules | automated tests | paths in one REST API (OpenAPI), for the website and the app | languages, Arabic (right to left) and English |
 
-It runs two stores in production today, from the same core:
+Two stores are built on the same core: Haneen is live with customers, and Fazaah is a pilot, ready to launch:
 
 | Fazaah, a car service center in Jeddah | Haneen, a gifts and stationery shop |
 |---|---|
@@ -143,4 +143,4 @@ with one read-only query, limits sign-in attempts, and supports two-factor codes
 | Moving a store between deployment models is reversible | The script compares the data before and after, and goes back by itself if a step fails. It has moved a live store |
 | CI runs every test on each push, and installs, tests and uninstalls modules on their own | A broken change shows at once, and a module cannot hide a dependency |
 
-*The stores and figures in the Tasheel Control screenshots are invented. Fazaah and Haneen are real stores, shown with their owners' permission.*
+*The stores and figures in the Tasheel Control screenshots are invented. Haneen is a live store and Fazaah is a pilot for a real business, both shown with their owners' permission.*
