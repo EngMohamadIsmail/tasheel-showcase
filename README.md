@@ -72,14 +72,16 @@ sequenceDiagram
   T->>G: Open a payment for the exact amount
   G-->>C: The gateway's own page
   C->>G: Pay
-  G->>T: Webhook with a shared secret
+  G->>T: Authenticated webhook
   T->>G: Read the payment back
-  G-->>T: Status, amount, currency
-  T->>T: Confirm only if all three match
+  G-->>T: Status of the payment
+  T->>T: Confirm only from this answer
 ```
 
 - **No card data on the platform.** The customer pays on the gateway's page.
-- **A webhook is a hint, not a proof.** It only makes the platform ask the gateway.
+- **A webhook is a hint, not a proof.** Each call is authenticated, with a shared secret or a signed
+  token, and only makes the platform read the payment back from the gateway.
+- **For Moyasar, the amount and the currency are compared too** before the order is confirmed.
 - **Trial mode** walks through paid, refused and refunded orders before a store has its keys. Trial
   orders are marked and never reach the books.
 
@@ -137,8 +139,8 @@ with one read-only query, limits sign-in attempts, and supports two-factor codes
 |---|---|
 | Nothing about one store lives in the core's code | One fix reaches every store, and each store moves to a new version when it is ready |
 | One PostgreSQL server, a separate role and database per store | Less to operate, and no store can open another's data |
-| A deploy applies only the settings that changed | What the owner edited in the admin panel is never overwritten |
+| A deploy applies only the settings that changed | What the owner edited in the admin panel stays, unless that part of the store's settings file changes |
 | Moving a store between deployment models is reversible | The script compares the data before and after, and goes back by itself if a step fails. It has moved a live store |
-| CI installs, tests and uninstalls every module on its own | A module that hides a dependency fails before it is released |
+| CI runs every test on each push, and installs, tests and uninstalls modules on their own | A broken change shows at once, and a module cannot hide a dependency |
 
 *The stores and figures in the Tasheel Control screenshots are invented. Fazaah and Haneen are real stores, shown with their owners' permission.*
