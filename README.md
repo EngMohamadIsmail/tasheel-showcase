@@ -6,7 +6,7 @@ repository shows the product and how it is built; the source code is private.
 
 `Odoo 20` `Python` `PostgreSQL` `Next.js` `React Native` `Docker` `GitHub Actions`
 
-| 72 | 500+ | 74 | 2 |
+| 74 | 600+ | 81 | 2 |
 |:---:|:---:|:---:|:---:|
 | custom Odoo modules | automated tests | paths in one REST API (OpenAPI), for the website and the app | languages, Arabic (right to left) and English |
 
@@ -15,7 +15,7 @@ Two stores are built on the same core: Haneen is live with customers, and Fazaah
 | Fazaah, a car service center in Jeddah | Haneen, a gifts and stationery shop |
 |---|---|
 | ![Website of Fazaah: dark design, services and appointments](images/store-fazaah.jpg) | ![Website of Haneen: light design, products and made-to-order pieces](images/store-haneen.jpg) |
-| Sells services: appointments, prices in riyals, the customer's car | Sells products: variants, delivery, frames made to order |
+| Sells services: appointments, prices in riyals, and a workshop system behind the bookings | Sells products: variants, delivery, frames made to order |
 
 ## The problem
 
@@ -81,7 +81,7 @@ sequenceDiagram
 - **No card data on the platform.** The customer pays on the gateway's page.
 - **A webhook is a hint, not a proof.** Each call is authenticated, with a shared secret or a signed
   token, and only makes the platform read the payment back from the gateway.
-- **For Moyasar, the amount and the currency are compared too** before the order is confirmed.
+- **The amount and the currency are compared too** before the order is confirmed.
 - **Trial mode** walks through paid, refused and refunded orders before a store has its keys. Trial
   orders are marked and never reach the books.
 
@@ -103,6 +103,37 @@ A services store, such as a car service center, sells time instead of parcels.
 
 ![The booking window of Fazaah: services, day, time, name and car](images/booking.jpg)
 
+## A workshop behind the bookings
+
+What only Fazaah needs is not in the core. It is a set of modules in the store's own repository, with a
+second app for the team.
+
+![The team app: the job card, an inspection item, photos and prices](images/workshop-team.jpg)
+
+- A booking opens as one job card, and the status of the order follows the car
+- The technician inspects, photographs and prices from a phone
+- The customer approves each line from a private link, without an account. Work found later needs an
+  approval of its own
+- **Invoices to ZATCA**, the Saudi tax authority: Odoo signs and sends, and these modules add a background
+  queue, resending of the same signed file when no answer comes, and the reason of a refusal in Arabic.
+  Tested in the ZATCA sandbox, not connected to the real service
+
+[More about Fazaah](https://engmohamadismail.github.io/fazaah/)
+
+## A shopping assistant that finishes the order
+
+It works on the website, in the app and in the store's Telegram bot, and understands Syrian, Gulf and
+standard Arabic, and English, written or spoken.
+
+![Hanan, the assistant of Haneen, adds a planner to the cart; Musleh, the assistant of Fazaah, suggests two services](images/assistant.jpg)
+
+- It adds to the cart, applies discount codes, and takes the whole order one question at a time. **The
+  customer's own press confirms it**
+- **Numbers come from the store.** An answer written by the language model is shown only if every number
+  in it was given to the model; otherwise the store's own sentence is shown
+- When the model does not answer, a second one is asked, and the store's own engine works without either
+- The team gets on Telegram what it could not answer, and teaches it by replying
+
 ## Made to order, without an account
 
 Haneen sells pieces made for one customer. She describes what she wants, adds a photo and chooses
@@ -118,7 +149,7 @@ where to talk.
 ## Tasheel Control
 
 One page answers "is everything running, and does anything wait for me?". It updates a store to a
-published version, takes backups, reads logs, publishes a store's app, and prepares a new store from a
+published version, takes backups, reads logs, builds and publishes a store's app, and prepares a new store from a
 form.
 
 ![Every store on the server](images/control-stores.png)
