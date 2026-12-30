@@ -6,7 +6,7 @@ repository shows the product and how it is built; the source code is private.
 
 `Odoo 20` `Python` `PostgreSQL` `Next.js` `React Native` `Docker` `GitHub Actions`
 
-| 74 | 600+ | 81 | 2 |
+| 75 | 600+ | 81 | 2 |
 |:---:|:---:|:---:|:---:|
 | custom Odoo modules | automated tests | paths in one REST API (OpenAPI), for the website and the app | languages, Arabic (right to left) and English |
 
@@ -119,6 +119,19 @@ second app for the team.
   Tested in the ZATCA sandbox, not connected to the real service
 
 [More about Fazaah](https://engmohamadismail.github.io/fazaah/)
+
+## Shipping, without a second parcel
+
+An add-on connects a store to the API of a Syrian shipping company: its pickup centres at checkout, the
+waybill, the label and the status of the parcel.
+
+- The waybill is made when the order is handed to the courier, never at confirmation
+- **Each request is recorded before it is sent.** If the answer is lost, the next try looks for the parcel
+  first and does not create another
+- When the company refuses a parcel, the order stays where it is and the team sees the reason
+- Centres are refreshed every day, and statuses every 30 minutes
+
+Built in December 2026 and installed on the live store.
 
 ## A shopping assistant that finishes the order
 
